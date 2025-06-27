@@ -1,0 +1,34 @@
+{
+  "policySuite": "Enterprise-Purview-DLP-v1",
+  "rolloutPhases": [
+    "Simulation (14d)",
+    "Coaching with Justification (14d)",
+    "Block External & USB"
+  ],
+  "rules": [
+    {
+      "id": "DLP-01",
+      "sit": "Credit Card Number",
+      "threshold": 1,
+      "confidence": 85,
+      "externalAction": "BlockWithOverride",
+      "endpointUsbAction": "Block"
+    },
+    {
+      "id": "DLP-02",
+      "sit": "IBAN",
+      "threshold": 2,
+      "confidence": 85,
+      "externalAction": "BlockWithOverride",
+      "endpointUsbAction": "Block"
+    },
+    {
+      "id": "DLP-03",
+      "sit": "Confidential Label",
+      "threshold": 1,
+      "confidence": 100,
+      "externalAction": "EncryptAndAudit",
+      "endpointUsbAction": "AuditAndBlockUnapprovedCloud"
+    }
+  ]
+}
